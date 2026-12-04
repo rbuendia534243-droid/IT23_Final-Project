@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../db');
-const { verifyToken } = require('../Middleware/auth');
+const { verifyToken } = require('../middleware/auth');
 
 router.get('/metrics', verifyToken, async (req, res) => {
     try {
