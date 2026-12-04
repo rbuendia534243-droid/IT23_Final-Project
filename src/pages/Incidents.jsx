@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useContext } from 'react';
 import axios from 'axios';
 import { useSearchParams } from 'react-router-dom';
-import { AuthContext } from '../context/AuthContext';
+import { AuthContext } from '../context/authcontext';
 import { 
     AlertCircle, 
     ArrowUpRight, 
@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 
 export default function Incidents() {
-    const { user } = useContext(AuthContext);
+    const { user } = useContext(authcontext);
     const [incidents, setIncidents] = useState([]);
     const [selected, setSelected] = useState(null);
     const [refreshing, setRefreshing] = useState(false);
