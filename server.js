@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const cors = require('cors');
 const bcrypt = require('bcrypt');
 const db = require('./db');
@@ -67,6 +68,11 @@ app.use('/api/alerts', alertRoutes);
 app.use('/api/incidents', incidentRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 
+// Serve the built React frontend
+app.use(express.static(path.join(__dirname, 'dist')));
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+});
 // ==========================================
 // 3. REAL-TIME AUTONOMOUS POLLING DAEMON
 // Set to 3000ms (3 seconds) for near-instant telemetry synchronization
