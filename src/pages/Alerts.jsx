@@ -26,7 +26,7 @@ export default function Alerts() {
 
     const loadAlerts = async (page = 1) => {
         try {
-            const res = await axios.get(`http://localhost:5000/api/alerts?page=${page}&limit=15&search=${search}&level=${level}`);
+            const res = await axios.get(`/api/alerts?page=${page}&limit=15&search=${search}&level=${level}`);
             setAlerts(res.data.alerts);
             setPagination(res.data.pagination);
         } catch (e) {
@@ -41,7 +41,7 @@ export default function Alerts() {
     const triggerManualSync = async () => {
         setSyncing(true);
         try {
-            await axios.post('http://localhost:5000/api/alerts/sync');
+            await axios.post('/api/alerts/sync');
             await loadAlerts(pagination.page);
         } finally {
             setSyncing(false);
