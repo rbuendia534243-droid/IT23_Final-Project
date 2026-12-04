@@ -4,7 +4,7 @@ import { AuthContext } from '../context/authcontext';
 import { RefreshCw, Search, ChevronLeft, ChevronRight, ShieldAlert } from 'lucide-react';
 
 export default function Alerts() {
-    const { user } = useContext(authcontext);
+    const { user } = useContext(AuthContext);
     const [alerts, setAlerts] = useState([]);
     const [pagination, setPagination] = useState({ page: 1, totalPages: 1, total: 0 });
     const [search, setSearch] = useState('');
