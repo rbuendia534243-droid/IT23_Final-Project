@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 
 export default function Sidebar() {
-    const { user, logout } = useContext(authcontext);
+    const { user, logout } = useContext(AuthContext);
     const navigate = useNavigate();
 
     const handleLogout = () => {
