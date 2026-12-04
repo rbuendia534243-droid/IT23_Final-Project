@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../db');
 const { verifyToken, checkRole } = require('../middleware/auth');
-const WazuhService = require('../services/wazuhService');
+const wazuhservice = require('../services/wazuhservice');
 const CorrelationEngine = require('../services/correlationEngine');
 
 // ROLE RESTRICTION: ONLY "Security Analyst" can access the raw Alert Feed
