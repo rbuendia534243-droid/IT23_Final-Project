@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { AuthContext } from '../context/AuthContext';
+import { AuthContext } from '../context/authcontext';
 import { 
     LayoutDashboard, 
     Radio, 
@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 
 export default function Sidebar() {
-    const { user, logout } = useContext(AuthContext);
+    const { user, logout } = useContext(authcontext);
     const navigate = useNavigate();
 
     const handleLogout = () => {
