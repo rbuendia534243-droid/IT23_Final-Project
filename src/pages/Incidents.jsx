@@ -33,7 +33,7 @@ export default function Incidents() {
 
     const loadIncidents = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/incidents');
+            const res = await axios.get('/api/incidents');
             setIncidents(res.data);
         } catch (e) {
             console.error(e);
@@ -54,7 +54,7 @@ export default function Incidents() {
 
     const updateStatus = async (id, status) => {
         try {
-            await axios.patch(`http://localhost:5000/api/incidents/${id}/status`, { status });
+            await axios.patch(`/api/incidents/${id}/status`, { status });
             await loadIncidents();
         } catch (err) {
             alert(err.response?.data?.error || 'Action failed');
@@ -67,7 +67,7 @@ export default function Incidents() {
         try {
             if (type === 'BRUTE_FORCE') {
                 for (let i = 0; i < 3; i++) {
-                    await axios.post('http://localhost:5000/api/alerts/webhook', {
+                    await axios.post('/api/alerts/webhook', {
                         id: `bf-${Date.now()}-${i}`,
                         rule: { id: 5712, level: 10, description: 'sshd: Multiple authentication failures (Brute Force detected)' },
                         agent: { id: '001', name: 'srv-registrar-db' },
@@ -75,21 +75,21 @@ export default function Incidents() {
                     });
                 }
             } else if (type === 'MALWARE') {
-                await axios.post('http://localhost:5000/api/alerts/webhook', {
+                await axios.post('/api/alerts/webhook', {
                     id: `mal-${Date.now()}`,
                     rule: { id: 87105, level: 12, description: 'Wazuh Rootcheck/ClamAV: Trojan/Webshell malware detected in /var/www/portal/uploads/shell.php' },
                     agent: { id: '002', name: 'srv-portal-auth' },
                     data: { srcip: '192.168.10.99' }
                 });
             } else if (type === 'PRIVILEGE') {
-                await axios.post('http://localhost:5000/api/alerts/webhook', {
+                await axios.post('/api/alerts/webhook', {
                     id: `priv-${Date.now()}`,
                     rule: { id: 5402, level: 12, description: 'Successful sudo to root executed by student account' },
                     agent: { id: '003', name: 'lab-pc-compsi-14' },
                     data: { srcip: '10.0.5.88' }
                 });
             } else if (type === 'OFF_HOURS') {
-                await axios.post('http://localhost:5000/api/alerts/webhook', {
+                await axios.post('/api/alerts/webhook', {
                     id: `off-${Date.now()}`,
                     rule: { id: 5501, level: 8, description: 'Login attempt during unusual school off-hours (2:45 AM)' },
                     agent: { id: '004', name: 'srv-finance-records' },
@@ -106,7 +106,7 @@ export default function Incidents() {
 
     const handleApprovePlaybook = async (id) => {
         try {
-            const res = await axios.post(`http://localhost:5000/api/incidents/${id}/approve-playbook`);
+            const res = await axios.post(`/api/incidents/${id}/approve-playbook`);
             alert(res.data.message);
             setSelected(null);
             await loadIncidents();
@@ -118,7 +118,7 @@ export default function Incidents() {
     const handleArchive = async (id) => {
         if (!window.confirm(`Archive Incident #${id}?`)) return;
         try {
-            await axios.patch(`http://localhost:5000/api/incidents/${id}/archive`);
+            await axios.patch(`/api/incidents/${id}/archive`);
             await loadIncidents();
         } catch (err) {
             alert(err.response?.data?.error || 'Failed to archive');
@@ -128,7 +128,7 @@ export default function Incidents() {
     const handleDelete = async (id) => {
         if (!window.confirm(`PERMANENT: Delete Incident #${id} under RA 10173?`)) return;
         try {
-            await axios.delete(`http://localhost:5000/api/incidents/${id}`);
+            await axios.delete(`/api/incidents/${id}`);
             await loadIncidents();
         } catch (err) {
             alert(err.response?.data?.error || 'Delete failed');
