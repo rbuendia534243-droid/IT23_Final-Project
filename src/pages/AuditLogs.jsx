@@ -10,7 +10,7 @@ export default function AuditLogs() {
     const itemsPerPage = 15;
 
     useEffect(() => {
-        axios.get('http://localhost:5000/api/dashboard/audit-logs')
+        axios.get('/api/dashboard/audit-logs')
             .then(res => setLogs(res.data))
             .catch(console.error);
     }, []);
