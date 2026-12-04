@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 
 export default function Incidents() {
-    const { user } = useContext(authcontext);
+    const { user } = useContext(AuthContext);
     const [incidents, setIncidents] = useState([]);
     const [selected, setSelected] = useState(null);
     const [refreshing, setRefreshing] = useState(false);
