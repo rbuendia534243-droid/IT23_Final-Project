@@ -36,8 +36,8 @@ export default function Dashboard() {
     const fetchMetrics = async () => {
         try {
             const [metricsRes, incRes] = await Promise.all([
-                axios.get('http://localhost:5000/api/dashboard/metrics'),
-                axios.get('http://localhost:5000/api/incidents')
+                axios.get('/api/dashboard/metrics'),
+                axios.get('/api/incidents')
             ]);
             setData(metricsRes.data);
             setIncidents(incRes.data);
